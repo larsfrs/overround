@@ -7,18 +7,25 @@ from ._helpers import check_additive_m
 
 def p_to_odds(
         p: Sequence[float],
-        m: float
+        B: float = 1.0,
+        *,
+        m: float | None = None
     ) -> list[float]:
     r"""Quote decimal odds for ``p`` with additive ``m`` per outcome.
 
     Args:
       p: The true probabilities, one per outcome, positive, summing to 1.
-      m: The amount added to every probability.
+      B: The book size (sum of implied probabilities). Defaults to 1.0
+        (fair book). Ignored if ``m`` is provided.
+      m: The amount added to every probability. If provided, takes
+        precedence over ``B``.
 
     Returns:
       list[float]: The quoted decimal odds, positive, one per outcome, in
         the same order as ``p``.
     """
+    if m is None:
+        m = (B - 1) / len(p)
     p = check_p(p)
     check_additive_m(p, m)
     return [1 / (x + m) for x in p]
