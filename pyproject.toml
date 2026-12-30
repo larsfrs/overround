@@ -1,13 +1,15 @@
 [project]
 name = "overround"
 version = "0.1.0"
-description = "Add your description here"
+description = "Create betting odds from probabilities and infer probabilities from odds, using various overround methods."
 readme = "README.md"
 authors = [
     { name = "larsfrs", email = "217333895+larsfrs@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "scipy>=1.18.1",
+]
 
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
