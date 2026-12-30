@@ -1,30 +1,30 @@
 from collections.abc import Sequence
 from math import isclose
 
-_P_SUM_TOLERANCE = 1e-9
+# Probabilities have to sum to 1. They are allowed to miss it by this much,
+# both when they are given as input and when they are computed from odds,
+# where their sum is the booksum.
+SUM_TO_ONE_TOLERANCE = 1e-9
 
 
-def check_p(p: Sequence[float]) -> list[float]:
+def check_p(p: Sequence[float]) -> None:
     """Return ``p`` as a list, or raise if it is not a probability vector."""
     values = list(p)
     if len(values) < 2:
         raise ValueError("An event needs at least two outcomes.")
     if any(x <= 0 for x in values):
         raise ValueError("All probabilities must be positive.")
-    if not isclose(sum(values), 1.0, abs_tol=_P_SUM_TOLERANCE):
+    if not isclose(sum(values), 1.0, abs_tol=SUM_TO_ONE_TOLERANCE):
         raise ValueError("p must sum to 1.")
-    return values
 
 
-def check_decimal_odds(odds: Sequence[float]) -> list[float]:
+def check_decimal_odds(odds: Sequence[float]) -> None:
     """Return ``odds`` as a list, or raise if they are non-positive or have < 2 outcomes."""
     values = list(odds)
     if len(values) < 2:
         raise ValueError("An event needs at least two outcomes.")
     if any(x <= 0 for x in values):
         raise ValueError("All odds must be positive.")
-
-    return values
 
 
 def check_same_length(p: Sequence[float], odds: Sequence[float]) -> None:

@@ -19,7 +19,7 @@ def p_to_odds(
       list[float]: The quoted decimal odds, positive, one per outcome, in
         the same order as ``p``. Their booksum is ``B``.
     """
-    p = check_p(p)
+    check_p(p)
     check_multiplicative_B(p, B)
     return [1 / (B * x) for x in p]
 
@@ -34,6 +34,6 @@ def odds_to_p(odds: Sequence[float]) -> list[float]:
       list[float]: The probabilities, positive, summing to 1, in the same
         order as ``odds``.
     """
-    odds = check_decimal_odds(odds)
+    check_decimal_odds(odds)
     B = booksum(odds)
     return [1 / (B * o) for o in odds]

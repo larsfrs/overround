@@ -26,7 +26,7 @@ def p_to_odds(
     """
     if m is None:
         m = (B - 1) / len(p)
-    p = check_p(p)
+    check_p(p)
     check_additive_m(p, m)
     return [1 / (x + m) for x in p]
 

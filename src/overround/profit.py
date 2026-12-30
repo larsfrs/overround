@@ -71,8 +71,8 @@ def expected_profit_event_bm(
       float: The share of the total stake the bookmaker
         expects to keep, negative if the bookmaker expects to lose.
     """
-    p = check_p(p)
-    odds = check_decimal_odds(odds)
+    check_p(p)
+    check_decimal_odds(odds)
     check_same_length(p, odds)
     check_z(z)
 

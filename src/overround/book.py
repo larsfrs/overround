@@ -13,7 +13,8 @@ def fair_odds(p: Sequence[float]) -> list[float]:
       list[float]: The fair odds, one per outcome, in the same order as
         ``p``. A book quoted at these odds has booksum exactly 1.
     """
-    return [1 / x for x in check_p(p)]
+    check_p(p)
+    return [1 / x for x in p]
 
 
 def implied_probs(odds: Sequence[float]) -> list[float]:
@@ -27,7 +28,8 @@ def implied_probs(odds: Sequence[float]) -> list[float]:
         order as ``odds``. They sum to 1 only for a fair book; in general
         their sum is the booksum.
     """
-    return [1 / o for o in check_decimal_odds(odds)]
+    check_decimal_odds(odds)
+    return [1 / o for o in odds]
 
 
 def booksum(odds: Sequence[float]) -> float:
@@ -40,7 +42,8 @@ def booksum(odds: Sequence[float]) -> float:
       float: The booksum. Exactly 1 for a fair book, above 1 for a book
         with overround.
     """
-    return sum(1 / o for o in check_decimal_odds(odds))
+    check_decimal_odds(odds)
+    return sum(1 / o for o in odds)
 
 
 def overround(odds: Sequence[float]) -> float:

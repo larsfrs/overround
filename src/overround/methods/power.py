@@ -24,7 +24,7 @@ def p_to_odds(
       list[float]: The quoted decimal odds, all above 1, one per outcome,
         in the same order as ``p``. Their booksum is ``B``.
     """
-    p = check_p(p)
+    check_p(p)
     check_power_B(p, B)
     k = _exponent_from_p(p, B)
     return [1 / x**k for x in p]
@@ -46,7 +46,7 @@ def odds_to_p(odds: Sequence[float]) -> list[float]:
         some quote sits at or below 1, or the booksum sits at or below 1
         (both are impossible for $k < 1$).
     """
-    odds = check_decimal_odds(odds)
+    check_decimal_odds(odds)
     if any(o <= 1 for o in odds):
         raise ValueError(
             f"This book is not power-quoted: a power quote is 1 / p_i^k "
